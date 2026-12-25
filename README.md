@@ -50,6 +50,6 @@ Both **Download for Mac** buttons link directly to the GitHub-hosted DMG at:
 
 https://github.com/heysmmprovider/hey-db/blob/main/downloads/hey-db-macos-arm64.dmg?raw=true
 
-The installer supports Apple Silicon (M-series) Macs running macOS 13 Ventura or later. Users open the DMG, drag hey db into Applications, and launch the app. No source build or developer tools are required. The download is an ad-hoc-signed, non-notarized early preview; the site links to the repository’s installation guide for first-launch help and checksum verification. Intel Mac, Windows, and Linux installers are not available in this release.
+The installer supports Apple Silicon (M-series) Macs running macOS 13 Ventura or later. Users open the DMG, drag hey db into Applications, and launch the app. No source build or developer tools are required. The installer is signed with Developer ID and notarized by Apple. The installation guide explains how to verify its checksum. Intel Mac, Windows, and Linux installers are not available in this release.
 
-A secondary **Download source** link remains available for contributors. When a new version is published, update the version and installer URL in `src/data/site.ts`.
+A secondary **Download source** link remains available for contributors. For each new release, replace the DMG and checksum in the app repository and update the version in `src/data/site.ts`. Keep the installer URL unchanged.

@@ -17,7 +17,7 @@ const faqs = [
   { question: 'Does my data leave my computer?', answer: 'hey db connects directly from your computer to the PostgreSQL server you choose. There’s no hosted hey db backend, account, or telemetry. Query tabs and loaded results stay in memory; remembered passwords use your operating system’s credential store.' },
   { question: 'How do I install hey db?', answer: 'Click Download for Mac to get the DMG installer. Open it, drag hey db into Applications, and launch the app. You can connect to an existing PostgreSQL database or try the built-in demo. No source build, Node.js, or Rust installation is needed.' },
   { question: 'Which computers are supported?', answer: 'The download is for Apple Silicon (M-series) Macs running macOS 13 Ventura or later. Intel Mac, Windows, and Linux installers are not available in this release.' },
-  { question: 'Is this preview Apple-notarized?', answer: 'This early preview is ad-hoc signed and is not Apple-notarized, so macOS may block the first launch. The installation guide links to Apple’s instructions and includes steps for checking the download against its published checksum.' },
+  { question: 'Is the Mac download notarized by Apple?', answer: 'Yes. The installer is signed with a Developer ID certificate and notarized by Apple. The installation guide shows how to verify the download using its SHA-256 checksum.' },
   { question: 'Is hey db really free?', answer: 'Yes. hey db is open source under the MIT license. You can use it, inspect the code, modify it, and contribute on GitHub.' },
 ];
 ---
@@ -82,7 +82,7 @@ const faqs = [
               <span class="preview-expand"><Icon name="arrow" size={16} /> Take a closer look</span>
             </button>
           </div>
-          <figcaption><span class="caption-label"><span class="status-dot"></span> YOUR WORKSPACE, SIMPLIFIED.</span><span>Actual app · Sample data · v{site.version}</span></figcaption>
+          <figcaption><span class="caption-label"><span class="status-dot"></span> YOUR WORKSPACE, SIMPLIFIED.</span><span>Actual app · Sample data</span></figcaption>
         </figure>
       </section>
 
@@ -110,7 +110,7 @@ const faqs = [
               <a class="download-guide" href={site.installGuide} target="_blank" rel="noopener noreferrer">Install guide <Icon name="arrow" size={16} /></a>
             </div>
             <p class="release-note">Apple Silicon · macOS 13 or later · v{site.version}</p>
-            <p class="release-note">Early preview · Not Apple-notarized. <a href={site.installGuide} target="_blank" rel="noopener noreferrer">First-launch help <Icon name="arrow" size={12} /></a></p>
+            <p class="release-note">Developer ID signed · Notarized by Apple · <a href={site.installGuide} target="_blank" rel="noopener noreferrer">Verify download <Icon name="arrow" size={12} /></a></p>
           </div>
           <div class="download-terminal">
             <div class="terminal-header"><span><i></i><i></i><i></i></span><span>ready in a few clicks</span><Icon name="check" size={15} /></div>
@@ -129,7 +129,7 @@ const faqs = [
 
     <footer class="site-footer container"><div class="footer-main"><div><a class="wordmark" href="#" aria-label="hey db home"><span class="brand-icon"><Icon name="database" size={18} /></span>hey db<span class="brand-period">.</span></a><p>A little closer to your data.</p></div><div class="footer-links"><a href={site.repository} target="_blank" rel="noopener noreferrer">GitHub <Icon name="arrow" size={14} /></a><a href={site.releases} target="_blank" rel="noopener noreferrer">Releases <Icon name="arrow" size={14} /></a><a href={`${site.repository}/issues`} target="_blank" rel="noopener noreferrer">Feedback <Icon name="arrow" size={14} /></a></div></div><div class="other-projects"><p>ALSO BY THE MAKER <span>A few other projects that keep us building.</span></p><ul>{projects.map((domain) => <li><a href={`https://${domain}`} target="_blank" rel="noopener">{domain}</a></li>)}</ul></div><div class="footer-bottom"><span>© {new Date().getFullYear()} hey db. Open source, with care.</span><a href={`${site.repository}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">Made to be shared. MIT licensed. <Icon name="arrow" size={12} /></a></div></footer>
 
-    <dialog id="preview-dialog" aria-label="hey db application screenshot"><button class="dialog-close" id="close-preview" aria-label="Close screenshot preview"><Icon name="close" size={23} /></button><img src={workspace.src} width="1280" height="840" alt="Full-size hey db workspace with the schema explorer, SQL editor, and synthetic product results." loading="lazy" /><p>hey db v{site.version} · Synthetic sample data</p></dialog>
+    <dialog id="preview-dialog" aria-label="hey db application screenshot"><button class="dialog-close" id="close-preview" aria-label="Close screenshot preview"><Icon name="close" size={23} /></button><img src={workspace.src} width="1280" height="840" alt="Full-size hey db workspace with the schema explorer, SQL editor, and synthetic product results." loading="lazy" /><p>hey db · Synthetic sample data</p></dialog>
 
     <script>
       const preview = document.querySelector<HTMLDialogElement>('#preview-dialog');
